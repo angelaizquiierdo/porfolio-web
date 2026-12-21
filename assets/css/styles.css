@@ -137,7 +137,8 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .carrusel__flecha { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--borde); background: var(--superficie); color: var(--titulos); font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; transition: .2s; }
 .carrusel__flecha:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
 .carrusel__flecha:disabled { opacity: .35; cursor: default; }
-.personal { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .25rem .25rem 1rem; margin: 0 -.25rem; scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
+.personal { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .25rem .25rem 1rem; margin: 0 -.25rem; scrollbar-width: none; }
+.personal::-webkit-scrollbar { display: none; }
 .personal:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: var(--radio); }
 .personal > .aficion { flex: 0 0 min(280px, 80%); scroll-snap-align: start; min-width: 0; }
 .carrusel__puntos { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }
@@ -146,8 +147,7 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .carrusel__punto[aria-current="true"]::before { width: 24px; background: var(--acento); }
 .carrusel__punto:hover::before { background: var(--texto-suave); }
 .carrusel__punto[aria-current="true"]:hover::before { background: var(--acento); }
-.aficion { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: transform .2s, border-color .2s; }
-.aficion:hover { transform: translateY(-3px); border-color: var(--acento); }
+.aficion { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
 .aficion__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .aficion__cuerpo { padding: 1.25rem; }
 .aficion__icono { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--acento-suave); color: var(--acento); margin-bottom: .8rem; }
@@ -156,9 +156,11 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .aficion p { margin: 0; color: var(--texto-suave); font-size: .95rem; }
 
 /* experiencia */
-.linea-tiempo { display: grid; gap: 1rem; border-left: 2px solid var(--borde); padding-left: 1.5rem; }
+.linea-tiempo { position: relative; display: grid; gap: 1rem; padding-left: 2rem; }
+.linea-tiempo::before { content: ""; position: absolute; left: 6px; top: 0; bottom: 0; width: 2px; background: var(--borde); border-radius: 2px; }
 .hito { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem 1.4rem; }
-.hito::before { content: ""; position: absolute; left: calc(-1.5rem - 7px); top: 1.6rem; width: 12px; height: 12px; border-radius: 50%; background: var(--acento); border: 2px solid var(--fondo); }
+/* punto centrado sobre la línea: centro de la línea a 7px del borde de .linea-tiempo */
+.hito::before { content: ""; box-sizing: border-box; position: absolute; left: calc(-2rem - 2px); top: 1.55rem; width: 16px; height: 16px; border-radius: 50%; background: var(--acento); border: 3px solid var(--fondo); }
 .hito__cabecera { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
 .hito h3 { font-size: 1.1rem; }
 .hito__fecha { color: var(--acento); font-weight: 600; font-size: .9rem; white-space: nowrap; }
@@ -171,7 +173,6 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .filtro--activo { background: var(--boton); border-color: var(--boton); color: var(--boton-texto); }
 .proyectos { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
 .proyecto { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--sombra); transition: transform .2s; }
-.proyecto:hover { transform: translateY(-3px); }
 .proyecto--destacado { grid-column: 1 / -1; flex-direction: row; }
 .proyecto--destacado .proyecto__imagen { width: 48%; aspect-ratio: auto; min-height: 100%; object-fit: contain; background: #0f1420; }
 .proyecto__imagen { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
