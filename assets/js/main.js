@@ -178,8 +178,23 @@
     const paso = tarjeta ? tarjeta.getBoundingClientRect().width + 16 : 300;
     c.scrollBy({ left: dir * paso, behavior: "smooth" });
   }
+  function pintarPuntos() {
+    const c = $("#lista-personal");
+    const n = c.querySelectorAll(".aficion").length;
+    $("#personal-puntos").innerHTML = Array.from({ length: n }, (_, i) =>
+      `<button type="button" class="carrusel__punto" data-i="${i}" aria-label="${i + 1} / ${n}"></button>`).join("");
+    $("#personal-puntos").querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+      const t = c.querySelectorAll(".aficion")[+b.dataset.i];
+      if (t) c.scrollTo({ left: t.offsetLeft - c.offsetLeft - parseFloat(getComputedStyle(c).paddingLeft), behavior: "smooth" });
+    }));
+  }
   function estadoFlechas() {
     const c = $("#lista-personal");
+    const tarjetas = [...c.querySelectorAll(".aficion")];
+    let actual = 0;
+    if (c.scrollLeft + c.clientWidth >= c.scrollWidth - 2) actual = tarjetas.length - 1;
+    else tarjetas.forEach((t, i) => { if (t.offsetLeft - c.offsetLeft <= c.scrollLeft + 10) actual = i; });
+    $("#personal-puntos").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-current", i === actual ? "true" : "false"));
     $("#personal-ant").disabled = c.scrollLeft <= 2;
     $("#personal-sig").disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 2;
   }
@@ -203,6 +218,7 @@
     pintarInicio();
     pintarSobreMi();
     pintarPersonal();
+    pintarPuntos();
     requestAnimationFrame(estadoFlechas);
     pintarExperiencia();
     pintarFiltros();
