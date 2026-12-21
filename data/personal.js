@@ -2,13 +2,13 @@
    MÁS ALLÁ DEL CÓDIGO · Aficiones e intereses
    ----------------------------------------------------------
    Plantilla: plantillas/personal.plantilla.js
-   icono: "montana" | "musica" | "avion" | "engranaje" | "video" | "libro" | "estrella"
+   icono: "montana" | "musica" | "avion" | "engranaje" | "video" | "libro" | "idioma" | "planeta" | "estrella"
    imagen: opcional, guárdala en assets/img/personal/
    ========================================================== */
 window.PERSONAL = {
   intro: {
-    es: "Cuando cierro el portátil, esto es lo que me mueve.",
-    en: "When I close the laptop, this is what keeps me going."
+    es: "Mi lema: aprender lo máximo posible, y luego ya se verá. Esto es lo que me mueve cuando cierro el portátil.",
+    en: "My motto: learn as much as I can, and see where it takes me. This is what keeps me going when I close the laptop."
   },
   tarjetas: [
     {
@@ -53,6 +53,24 @@ window.PERSONAL = {
       texto: {
         es: "Veo muchísimos vídeos de divulgación. Dato curioso: me hago spoiler a mí misma de las series y películas antes de verlas, y aun así las disfruto.",
         en: "I watch loads of explainer videos. Fun fact: I spoil series and films for myself before watching them, and I still enjoy them."
+      },
+      imagen: null
+    },
+    {
+      icono: "idioma",
+      titulo: { es: "Aprendiendo chino", en: "Learning Chinese" },
+      texto: {
+        es: "Quiero aprender chino. Ya estoy con el inglés, así que ¿por qué no ir a por otro idioma más?",
+        en: "I want to learn Chinese. I'm already working on my English, so why not take on one more language?"
+      },
+      imagen: null
+    },
+    {
+      icono: "planeta",
+      titulo: { es: "Astronomía", en: "Astronomy" },
+      texto: {
+        es: "Otra de mis curiosidades pendientes. Y desde Tenerife, con algunos de los mejores cielos del mundo, no hay excusa.",
+        en: "Another curiosity on my list. And from Tenerife, with some of the best skies in the world, there's no excuse."
       },
       imagen: null
     },

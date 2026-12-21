@@ -3,7 +3,7 @@
    ----------------------------------------------------------
    Copia el bloque { ... } y pégalo dentro de "tarjetas"
    en data/personal.js.
-   icono: "montana" | "musica" | "avion" | "engranaje" | "video" | "libro" | "estrella"
+   icono: "montana" | "musica" | "avion" | "engranaje" | "video" | "libro" | "idioma" | "planeta" | "estrella"
    imagen: opcional. Guárdala en assets/img/personal/ con un nombre
    en minúsculas y guiones (p. ej. teide-sendero.jpg).
    ========================================================== */
