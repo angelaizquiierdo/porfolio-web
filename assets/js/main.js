@@ -1,0 +1,170 @@
+/* ==========================================================
+   main.js · Pinta la web a partir de los archivos de /data.
+   Normalmente NO hace falta tocar este archivo: para cambiar
+   contenido, edita data/*.js.
+   ========================================================== */
+(function () {
+  "use strict";
+
+  const P = window.PERFIL;
+  const T = window.TEXTOS;
+  const guardar = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                   set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* sin almacenamiento */ } } };
+  let idioma = guardar.get("idioma") === "en" ? "en" : "es";
+  let filtroActual = "todos";
+
+  // ---------- utilidades ----------
+  const $ = (sel) => document.querySelector(sel);
+  const tr = (v) => (v && typeof v === "object" && !Array.isArray(v) ? (v[idioma] ?? v.es ?? "") : (v ?? ""));
+  const t = (clave) => T[idioma][clave] ?? T.es[clave] ?? clave;
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const ICONOS = {
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.4-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.1 4.7 18 5 18 5c.7 1.6.3 2.8.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.6V9h3.5v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>',
+    email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>'
+  };
+
+  // ---------- módulos ----------
+  function pintarTextosFijos() {
+    document.documentElement.lang = idioma;
+    document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = t(el.dataset.t)));
+    document.querySelectorAll("[data-perfil]").forEach((el) => (el.textContent = P[el.dataset.perfil]));
+    document.querySelectorAll("[data-perfil-i18n]").forEach((el) => (el.textContent = tr(P[el.dataset.perfilI18n])));
+    $("#btn-idioma").textContent = idioma === "es" ? "EN" : "ES";
+    $("#anio").textContent = new Date().getFullYear();
+    const foto = $("#foto-perfil");
+    foto.src = P.foto;
+  }
+
+  function enlacesRedes() {
+    const c = P.contacto;
+    return [
+      c.github && `<a href="${esc(c.github)}" target="_blank" rel="noopener" aria-label="GitHub">${ICONOS.github}</a>`,
+      c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICONOS.linkedin}</a>`,
+      c.email && `<a href="mailto:${esc(c.email)}" aria-label="Email">${ICONOS.email}</a>`
+    ].filter(Boolean).join("");
+  }
+
+  function pintarInicio() {
+    const botones = [`<a class="boton boton--principal" href="#proyectos">${t("verProyectos")}</a>`];
+    if (P.cv) botones.push(`<a class="boton" href="${esc(P.cv)}" download>${t("descargarCV")}</a>`);
+    botones.push(`<a class="boton" href="#contacto">${t("contactar")}</a>`);
+    $("#hero-botones").innerHTML = botones.join("");
+    $("#hero-redes").innerHTML = enlacesRedes();
+    $("#contacto-redes").innerHTML = enlacesRedes();
+    const email = $("#contacto-email");
+    email.href = `mailto:${P.contacto.email}`;
+    email.textContent = P.contacto.email;
+  }
+
+  function pintarSobreMi() {
+    $("#lista-idiomas").innerHTML = P.idiomas
+      .map((i) => `<li><strong>${esc(tr(i.nombre))}</strong><span>${esc(tr(i.nivel))}</span></li>`).join("");
+    $("#lista-habilidades").innerHTML = P.habilidades.map((g) => `
+      <div class="habilidades__grupo">
+        <h4>${esc(tr(g.grupo))}</h4>
+        <ul class="etiquetas">${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
+      </div>`).join("");
+  }
+
+  function pintarExperiencia() {
+    $("#lista-experiencia").innerHTML = (window.EXPERIENCIA || []).map((e) => `
+      <article class="hito">
+        <div class="hito__cabecera">
+          <h3>${esc(tr(e.puesto))}</h3>
+          <span class="hito__fecha">${esc(tr(e.fechas))}</span>
+        </div>
+        <p class="hito__lugar">${esc(e.empresa)}${e.lugar ? " · " + esc(e.lugar) : ""}</p>
+        <ul>${(e.puntos || []).map((p) => `<li>${esc(tr(p))}</li>`).join("")}</ul>
+      </article>`).join("");
+    $("#lista-formacion").innerHTML = (window.FORMACION || []).map((f) => `
+      <article class="hito">
+        <div class="hito__cabecera">
+          <h3>${esc(tr(f.titulo))}</h3>
+          <span class="hito__fecha">${esc(tr(f.fechas))}</span>
+        </div>
+        <p class="hito__lugar">${esc(f.centro)}</p>
+      </article>`).join("");
+  }
+
+  function pintarFiltros() {
+    const tipos = ["todos", ...new Set((window.PROYECTOS || []).map((p) => p.tipo))];
+    const nombre = { todos: "filtroTodos", academico: "filtroAcademico", personal: "filtroPersonal", profesional: "filtroProfesional" };
+    $("#filtros-proyectos").innerHTML = tipos.map((tp) =>
+      `<button type="button" role="tab" class="filtro${tp === filtroActual ? " filtro--activo" : ""}" aria-selected="${tp === filtroActual}" data-filtro="${tp}">${esc(t(nombre[tp] || tp))}</button>`
+    ).join("");
+    $("#filtros-proyectos").querySelectorAll("button").forEach((b) =>
+      b.addEventListener("click", () => { filtroActual = b.dataset.filtro; pintarFiltros(); pintarProyectos(); }));
+  }
+
+  function pintarProyectos() {
+    const lista = (window.PROYECTOS || [])
+      .filter((p) => filtroActual === "todos" || p.tipo === filtroActual)
+      .sort((a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0));
+    $("#lista-proyectos").innerHTML = lista.map((p) => {
+      const portada = p.imagenes && p.imagenes.length
+        ? `<img class="proyecto__imagen" src="assets/img/proyectos/${esc(p.id)}/${esc(p.imagenes[0])}" alt="${esc(tr(p.titulo))}" loading="lazy">`
+        : `<div class="proyecto__imagen proyecto__imagen--vacia" aria-hidden="true"><span>${esc(tr(p.titulo)).slice(0, 1)}</span></div>`;
+      const enlaces = [
+        p.enlaces?.codigo && `<a href="${esc(p.enlaces.codigo)}" target="_blank" rel="noopener">${ICONOS.github} ${t("codigo")}</a>`,
+        p.enlaces?.demo && `<a href="${esc(p.enlaces.demo)}" target="_blank" rel="noopener">↗ ${t("demo")}</a>`
+      ].filter(Boolean).join("");
+      return `
+      <article class="proyecto${p.destacado ? " proyecto--destacado" : ""}">
+        ${portada}
+        <div class="proyecto__cuerpo">
+          <div class="proyecto__meta">
+            <span class="estado estado--${esc(p.estado)}">${esc(t("estado_" + p.estado))}</span>
+            ${p.fecha ? `<span>${esc(tr(p.fecha))}</span>` : ""}
+          </div>
+          <h3>${esc(tr(p.titulo))}</h3>
+          ${p.subtitulo ? `<p class="proyecto__subtitulo">${esc(tr(p.subtitulo))}</p>` : ""}
+          <p>${esc(tr(p.descripcion))}</p>
+          ${p.puntos?.length ? `<ul class="proyecto__puntos">${p.puntos.map((x) => `<li>${esc(tr(x))}</li>`).join("")}</ul>` : ""}
+          <ul class="etiquetas etiquetas--pequenas">${(p.tecnologias || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          ${enlaces ? `<div class="proyecto__enlaces">${enlaces}</div>` : ""}
+        </div>
+      </article>`;
+    }).join("");
+  }
+
+  function pintarCertificaciones() {
+    $("#lista-certificaciones").innerHTML = (window.CERTIFICACIONES || []).map((c) => `
+      <article class="cert">
+        ${c.imagen ? `<img src="${esc(c.imagen)}" alt="" class="cert__imagen" loading="lazy">` : `<div class="cert__icono" aria-hidden="true">✦</div>`}
+        <div>
+          <span class="estado estado--${esc(c.estado)}">${esc(t("estado_" + c.estado))}</span>
+          <h3>${esc(c.nombre)}</h3>
+          <p class="cert__emisor">${esc(c.emisor)}${c.fecha ? " · " + esc(tr(c.fecha)) : ""}</p>
+          <p>${esc(tr(c.descripcion))}</p>
+          ${c.enlace ? `<a href="${esc(c.enlace)}" target="_blank" rel="noopener">${t("verificar")} ↗</a>` : ""}
+        </div>
+      </article>`).join("");
+  }
+
+  function pintarEmpresas() {
+    const items = P.paraEmpresas || [];
+    $("#para-empresas").hidden = !items.length;
+    $("#lista-empresas").innerHTML = items.map((i) => `<li>${esc(tr(i))}</li>`).join("");
+  }
+
+  function pintarTodo() {
+    pintarTextosFijos();
+    pintarInicio();
+    pintarSobreMi();
+    pintarExperiencia();
+    pintarFiltros();
+    pintarProyectos();
+    pintarCertificaciones();
+    pintarEmpresas();
+  }
+
+  $("#btn-idioma").addEventListener("click", () => {
+    idioma = idioma === "es" ? "en" : "es";
+    guardar.set("idioma", idioma);
+    pintarTodo();
+  });
+
+  pintarTodo();
+})();

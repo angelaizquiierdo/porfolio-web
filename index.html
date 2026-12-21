@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ángela Izquierdo · Ingeniera Informática</title>
+  <meta name="claude:search" content="Personal portfolio website of a computer engineering graduate. Visitors read the profile, skills, experience, projects with status filters and certifications, and switch between Spanish and English. Clean light layout with a round profile photo and project cards. Also called a CV site or developer portfolio.">
+  <meta name="description" content="Porfolio de Ángela Zhouling Izquierdo Padrón, Ingeniera Informática (ULL). Desarrollo Full-Stack con TypeScript, React y Node.js.">
+  <meta property="og:title" content="Ángela Izquierdo · Ingeniera Informática">
+  <meta property="og:description" content="Desarrollo Full-Stack con TypeScript, React y Node.js. Proyectos, experiencia y contacto.">
+  <meta property="og:image" content="assets/img/perfil/foto-perfil.jpg">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d2b4a'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23f3d9b1' font-family='Georgia,serif'>AI</text></svg>">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <!-- ========== CABECERA / MENÚ ========== -->
+  <header class="nav">
+    <div class="nav__inner contenedor">
+      <a href="#inicio" class="nav__logo" data-perfil="nombreCorto"></a>
+      <nav class="nav__links" aria-label="Principal">
+        <a href="#sobre-mi" data-t="navSobreMi"></a>
+        <a href="#experiencia" data-t="navExperiencia"></a>
+        <a href="#proyectos" data-t="navProyectos"></a>
+        <a href="#certificaciones" data-t="navCertificaciones"></a>
+        <a href="#contacto" data-t="navContacto"></a>
+      </nav>
+      <button class="nav__idioma" id="btn-idioma" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== MÓDULO: INICIO (hero) ========== -->
+    <section id="inicio" class="hero contenedor">
+      <div class="hero__texto">
+        <p class="hero__saludo" data-t="hola"></p>
+        <h1 class="hero__nombre" data-perfil="nombre"></h1>
+        <p class="hero__titular" data-perfil-i18n="titular"></p>
+        <p class="hero__ubicacion"><span aria-hidden="true">📍</span> <span data-perfil-i18n="ubicacion"></span></p>
+        <div class="hero__botones" id="hero-botones"></div>
+        <div class="redes" id="hero-redes"></div>
+      </div>
+      <div class="hero__foto">
+        <img id="foto-perfil" alt="Foto de Ángela Izquierdo" width="320" height="320">
+      </div>
+    </section>
+
+    <!-- ========== MÓDULO: SOBRE MÍ ========== -->
+    <section id="sobre-mi" class="seccion contenedor">
+      <h2 class="seccion__titulo" data-t="tituloSobreMi"></h2>
+      <div class="sobre-mi">
+        <p class="sobre-mi__resumen" data-perfil-i18n="resumen"></p>
+        <div>
+          <h3 class="subtitulo" data-t="tituloIdiomas"></h3>
+          <ul class="idiomas" id="lista-idiomas"></ul>
+        </div>
+      </div>
+      <h3 class="subtitulo" data-t="tituloHabilidades"></h3>
+      <div class="habilidades" id="lista-habilidades"></div>
+    </section>
+
+    <!-- ========== MÓDULO: EXPERIENCIA Y FORMACIÓN ========== -->
+    <section id="experiencia" class="seccion contenedor">
+      <h2 class="seccion__titulo" data-t="tituloExperiencia"></h2>
+      <div class="linea-tiempo" id="lista-experiencia"></div>
+      <h3 class="subtitulo" data-t="tituloFormacion"></h3>
+      <div class="linea-tiempo" id="lista-formacion"></div>
+    </section>
+
+    <!-- ========== MÓDULO: PROYECTOS ========== -->
+    <section id="proyectos" class="seccion contenedor">
+      <h2 class="seccion__titulo" data-t="tituloProyectos"></h2>
+      <div class="filtros" id="filtros-proyectos" role="tablist"></div>
+      <div class="proyectos" id="lista-proyectos"></div>
+    </section>
+
+    <!-- ========== MÓDULO: CERTIFICACIONES ========== -->
+    <section id="certificaciones" class="seccion contenedor">
+      <h2 class="seccion__titulo" data-t="tituloCertificaciones"></h2>
+      <div class="certificaciones" id="lista-certificaciones"></div>
+    </section>
+
+    <!-- ========== MÓDULO: PARA EMPRESAS ========== -->
+    <section id="para-empresas" class="seccion contenedor">
+      <div class="empresas">
+        <h2 class="seccion__titulo" data-t="tituloEmpresas"></h2>
+        <ul id="lista-empresas"></ul>
+      </div>
+    </section>
+
+    <!-- ========== MÓDULO: CONTACTO ========== -->
+    <section id="contacto" class="seccion contenedor contacto">
+      <h2 class="seccion__titulo" data-t="tituloContacto"></h2>
+      <p class="contacto__texto" data-t="textoContacto"></p>
+      <a class="boton boton--principal boton--grande" id="contacto-email"></a>
+      <div class="redes redes--centro" id="contacto-redes"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>© <span id="anio"></span> <span data-perfil="nombre"></span> · <span data-t="hecho"></span></p>
+  </footer>
+
+  <!-- Datos (edita estos archivos para actualizar la web) -->
+  <script src="data/perfil.js"></script>
+  <script src="data/experiencia.js"></script>
+  <script src="data/proyectos.js"></script>
+  <script src="data/certificaciones.js"></script>
+  <!-- Lógica -->
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
