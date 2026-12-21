@@ -8,10 +8,11 @@
   --texto: #1c2233;
   --texto-suave: #5b6477;
   --principal: #1d2b4a;      /* azul marino */
-  --acento: #b9732f;         /* ámbar cálido */
+  --acento: #b9732f;         /* ámbar cálido: líneas, puntos e iconos */
+  --acento-texto: #99591c;   /* ámbar oscurecido para texto pequeño (contraste AA 5:1) */
   --acento-suave: #f6e9d8;
-  --borde: #e4e0d8;
-  --ok: #2f7a55;
+  --borde: #d9d3c7;
+  --ok: #256b48;
   --progreso: #b9732f;
   --pendiente: #6b7280;
   --radio: 14px;
@@ -38,14 +39,15 @@
 
 /* ---------- modo oscuro ---------- */
 :root[data-tema="oscuro"] {
-  --fondo: #11151f;
-  --superficie: #1a2030;
+  --fondo: #0c0f16;
+  --superficie: #1b2131;
   --texto: #e6e8ee;
   --texto-suave: #a3abbd;
   --principal: #9db4e8;
   --acento: #e0a062;
+  --acento-texto: #e0a062;
   --acento-suave: #3a2a1a;
-  --borde: #2a3245;
+  --borde: #343e57;
   --ok: #7fd1a6;
   --pendiente: #a3abbd;
   --sombra: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
@@ -53,7 +55,7 @@
   --boton: #9db4e8;
   --boton-hover: #b8caf0;
   --boton-texto: #11151f;
-  --nav-fondo: rgba(17, 21, 31, .85);
+  --nav-fondo: rgba(12, 15, 22, .85);
   --etiqueta: #f0c896;
   --etiqueta2-fondo: #252d40;
   --etiqueta2-texto: #c8d4f0;
@@ -89,7 +91,7 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 
 /* ---------- inicio ---------- */
 .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; padding: 5rem 0 4rem; }
-.hero__saludo { color: var(--acento); font-weight: 600; margin: 0 0 .5rem; letter-spacing: .02em; }
+.hero__saludo { color: var(--acento-texto); font-weight: 600; margin: 0 0 .5rem; letter-spacing: .02em; }
 .hero__nombre { font-family: var(--fuente-titulos); font-size: clamp(2.2rem, 5vw, 3.4rem); color: var(--titulos); }
 .hero__titular { font-size: 1.25rem; color: var(--texto); margin: 1rem 0 .25rem; }
 .hero__ubicacion { color: var(--texto-suave); margin: 0 0 1.75rem; }
@@ -135,7 +137,7 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .personal__intro { color: var(--texto-suave); font-size: 1.1rem; margin: 0; max-width: 640px; }
 .carrusel__flechas { display: flex; gap: .5rem; flex: none; }
 .carrusel__flecha { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--borde); background: var(--superficie); color: var(--titulos); font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; transition: .2s; }
-.carrusel__flecha:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+.carrusel__flecha:hover:not(:disabled) { border-color: var(--acento); color: var(--acento-texto); }
 .carrusel__flecha:disabled { opacity: .35; cursor: default; }
 .personal { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .25rem .25rem 1rem; margin: 0 -.25rem; scrollbar-width: none; }
 .personal::-webkit-scrollbar { display: none; }
@@ -163,7 +165,7 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .hito::before { content: ""; box-sizing: border-box; position: absolute; left: calc(-2rem - 2px); top: 1.55rem; width: 16px; height: 16px; border-radius: 50%; background: var(--acento); border: 3px solid var(--fondo); }
 .hito__cabecera { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: baseline; }
 .hito h3 { font-size: 1.1rem; }
-.hito__fecha { color: var(--acento); font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.hito__fecha { color: var(--acento-texto); font-weight: 600; font-size: .9rem; white-space: nowrap; }
 .hito__lugar { color: var(--texto-suave); margin: .3rem 0 0; }
 .hito ul { margin: .8rem 0 0; padding-left: 1.2rem; }
 
