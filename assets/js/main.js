@@ -143,6 +143,32 @@
       </article>`).join("");
   }
 
+  const ICONOS_PERSONAL = {
+    montana: '<path d="M3 20 9.5 9l3.5 6 2.5-4L21 20Z"/><circle cx="17" cy="5.5" r="1.8"/>',
+    avion: '<path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-6Z"/>',
+    engranaje: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/>',
+    musica: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+    video: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
+    libro: '<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v15H5.5A1.5 1.5 0 0 0 4 19.5Z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H20"/>',
+    estrella: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>'
+  };
+
+  function pintarPersonal() {
+    const d = window.PERSONAL;
+    $("#mas-alla").hidden = !(d && d.tarjetas && d.tarjetas.length);
+    if (!d) return;
+    $("#personal-intro").textContent = tr(d.intro);
+    $("#lista-personal").innerHTML = d.tarjetas.map((c) => `
+      <article class="aficion">
+        ${c.imagen ? `<img src="${esc(c.imagen)}" alt="${esc(tr(c.titulo))}" class="aficion__imagen" loading="lazy">` : ""}
+        <div class="aficion__cuerpo">
+          <span class="aficion__icono"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONOS_PERSONAL[c.icono] || ICONOS_PERSONAL.estrella}</svg></span>
+          <h3>${esc(tr(c.titulo))}</h3>
+          <p>${esc(tr(c.texto))}</p>
+        </div>
+      </article>`).join("");
+  }
+
   function pintarEmpresas() {
     const items = P.paraEmpresas || [];
     $("#para-empresas").hidden = !items.length;
@@ -153,6 +179,7 @@
     pintarTextosFijos();
     pintarInicio();
     pintarSobreMi();
+    pintarPersonal();
     pintarExperiencia();
     pintarFiltros();
     pintarProyectos();

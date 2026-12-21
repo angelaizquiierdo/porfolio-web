@@ -13,11 +13,13 @@ porfolio-web/
 │   ├── perfil.js               Nombre, titular, resumen, contacto, habilidades, idiomas, "Para empresas"
 │   ├── experiencia.js          Experiencia laboral y formación
 │   ├── proyectos.js            Proyectos (académicos, personales, profesionales)
-│   └── certificaciones.js      Certificaciones y cursos
+│   ├── certificaciones.js      Certificaciones y cursos
+│   └── personal.js             "Más allá del código": aficiones e intereses
 ├── plantillas/                 Bloques listos para copiar y pegar
 │   ├── proyecto.plantilla.js
 │   ├── certificacion.plantilla.js
-│   └── experiencia.plantilla.js
+│   ├── experiencia.plantilla.js
+│   └── personal.plantilla.js
 └── assets/
     ├── css/styles.css          Estilos (los colores están arriba, en :root)
     ├── js/
@@ -36,6 +38,7 @@ porfolio-web/
 |---|---|---|
 | Inicio | `#inicio` | `data/perfil.js` |
 | Sobre mí + Habilidades + Idiomas | `#sobre-mi` | `data/perfil.js` |
+| Más allá del código | `#mas-alla` | `data/personal.js` |
 | Experiencia + Formación | `#experiencia` | `data/experiencia.js` |
 | Proyectos (con filtros) | `#proyectos` | `data/proyectos.js` |
 | Certificaciones | `#certificaciones` | `data/certificaciones.js` |

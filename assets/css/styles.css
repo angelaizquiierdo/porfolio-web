@@ -130,6 +130,18 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .etiquetas li { background: var(--acento-suave); color: var(--etiqueta); padding: .25rem .65rem; border-radius: 999px; font-size: .85rem; font-weight: 500; }
 .etiquetas--pequenas li { font-size: .78rem; background: var(--etiqueta2-fondo); color: var(--etiqueta2-texto); }
 
+/* más allá del código */
+.personal__intro { color: var(--texto-suave); font-size: 1.1rem; margin: -1rem 0 1.75rem; }
+.personal { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.aficion { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: transform .2s, border-color .2s; }
+.aficion:hover { transform: translateY(-3px); border-color: var(--acento); }
+.aficion__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.aficion__cuerpo { padding: 1.25rem; }
+.aficion__icono { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--acento-suave); color: var(--acento); margin-bottom: .8rem; }
+.aficion__icono svg { width: 24px; height: 24px; }
+.aficion h3 { font-size: 1.05rem; margin-bottom: .35rem; }
+.aficion p { margin: 0; color: var(--texto-suave); font-size: .95rem; }
+
 /* experiencia */
 .linea-tiempo { display: grid; gap: 1rem; border-left: 2px solid var(--borde); padding-left: 1.5rem; }
 .hito { position: relative; background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.25rem 1.4rem; }
