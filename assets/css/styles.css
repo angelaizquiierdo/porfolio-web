@@ -228,6 +228,13 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 /* contacto */
 .contacto { text-align: center; }
 .contacto .seccion__titulo::after { margin-inline: auto; }
+.contacto__email { font-family: var(--fuente-titulos); font-size: clamp(1.3rem, 3.5vw, 1.9rem); color: var(--titulos); margin: 0 0 1.25rem; overflow-wrap: anywhere; user-select: all; }
+.contacto__opciones { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.contacto__opciones .boton { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-weight: 600; cursor: pointer; }
+.contacto__opciones svg { width: 18px; height: 18px; }
+.boton--texto { border-color: transparent; color: var(--texto-suave); }
+.boton--texto:hover { background: none; border-color: var(--borde); color: var(--titulos); }
+.boton--ok, .boton--ok:hover { background: var(--ok); border-color: var(--ok); color: #fff; }
 .contacto__texto { max-width: 560px; margin: 0 auto 1.75rem; color: var(--texto-suave); font-size: 1.1rem; }
 
 .pie { text-align: center; padding: 2rem 1rem; color: var(--texto-suave); font-size: .85rem; border-top: 1px solid var(--borde); }

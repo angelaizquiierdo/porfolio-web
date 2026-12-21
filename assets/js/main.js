@@ -37,12 +37,14 @@
     foto.src = P.foto;
   }
 
-  function enlacesRedes() {
+  ICONOS.copiar = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+
+  function enlacesRedes(conEmail = true) {
     const c = P.contacto;
     return [
       c.github && `<a href="${esc(c.github)}" target="_blank" rel="noopener" aria-label="GitHub">${ICONOS.github}</a>`,
       c.linkedin && `<a href="${esc(c.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn">${ICONOS.linkedin}</a>`,
-      c.email && `<a href="mailto:${esc(c.email)}" aria-label="Email">${ICONOS.email}</a>`
+      conEmail && c.email && `<a href="#contacto" aria-label="Email">${ICONOS.email}</a>`
     ].filter(Boolean).join("");
   }
 
@@ -52,10 +54,33 @@
     botones.push(`<a class="boton" href="#contacto">${t("contactar")}</a>`);
     $("#hero-botones").innerHTML = botones.join("");
     $("#hero-redes").innerHTML = enlacesRedes();
-    $("#contacto-redes").innerHTML = enlacesRedes();
-    const email = $("#contacto-email");
-    email.href = `mailto:${P.contacto.email}`;
-    email.textContent = P.contacto.email;
+    $("#contacto-redes").innerHTML = enlacesRedes(false);
+    pintarOpcionesEmail();
+  }
+
+  // El visitante elige cómo escribir: así no depende de la app de correo predeterminada de su ordenador
+  function pintarOpcionesEmail() {
+    const email = P.contacto.email;
+    const asunto = encodeURIComponent(t("asunto"));
+    const para = encodeURIComponent(email);
+    $("#contacto-email").textContent = email;
+    $("#contacto-opciones").innerHTML = `
+      <button type="button" class="boton boton--principal" id="btn-copiar">${ICONOS.copiar}<span>${t("copiarEmail")}</span></button>
+      <a class="boton" href="https://mail.google.com/mail/?view=cm&fs=1&to=${para}&su=${asunto}" target="_blank" rel="noopener">Gmail</a>
+      <a class="boton" href="https://outlook.live.com/mail/0/deeplink/compose?to=${para}&subject=${asunto}" target="_blank" rel="noopener">Outlook</a>
+      <a class="boton boton--texto" href="mailto:${esc(email)}?subject=${asunto}">${t("otraApp")}</a>`;
+    $("#btn-copiar").addEventListener("click", async (e) => {
+      const b = e.currentTarget, span = b.querySelector("span");
+      try { await navigator.clipboard.writeText(email); }
+      catch (err) {
+        const r = document.createRange(); r.selectNodeContents($("#contacto-email"));
+        const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        try { document.execCommand("copy"); } catch (e2) { /* queda seleccionado para copiar a mano */ }
+      }
+      span.textContent = t("copiado");
+      b.classList.add("boton--ok");
+      setTimeout(() => { span.textContent = t("copiarEmail"); b.classList.remove("boton--ok"); }, 2000);
+    });
   }
 
   function pintarSobreMi() {

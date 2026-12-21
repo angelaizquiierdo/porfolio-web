@@ -14,6 +14,7 @@ window.TEXTOS = {
     estado_terminado: "Terminado", "estado_en-progreso": "En progreso", estado_pendiente: "Próximamente",
     estado_obtenida: "Obtenida", "estado_en-curso": "En curso",
     codigo: "Código", demo: "Demo", verificar: "Verificar",
+    copiarEmail: "Copiar email", copiado: "¡Copiado!", otraApp: "Otra app de correo", asunto: "Contacto desde tu porfolio",
     hecho: "Hecho con HTML, CSS y JavaScript · Publicado en GitHub Pages"
   },
   en: {
@@ -30,6 +31,7 @@ window.TEXTOS = {
     estado_terminado: "Completed", "estado_en-progreso": "In progress", estado_pendiente: "Coming soon",
     estado_obtenida: "Earned", "estado_en-curso": "In progress",
     codigo: "Code", demo: "Demo", verificar: "Verify",
+    copiarEmail: "Copy email", copiado: "Copied!", otraApp: "Other mail app", asunto: "Contact from your portfolio",
     hecho: "Built with HTML, CSS and JavaScript · Hosted on GitHub Pages"
   }
 };
