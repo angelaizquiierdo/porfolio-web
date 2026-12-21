@@ -37,12 +37,23 @@ window.PERFIL = {
     { nombre: { es: "Inglés", en: "English" }, nivel: { es: "B1 · en formación activa", en: "B1 · actively improving" } }
   ],
 
+  // Habilidades en dos niveles. Mueve una tecnología de un bloque a otro
+  // según lo cómoda que te sientas con ella.
   habilidades: [
-    { grupo: { es: "Lenguajes", en: "Languages" }, items: ["TypeScript", "JavaScript", "C++", "HTML", "CSS", "SQL", "Python"] },
-    { grupo: { es: "Frameworks y datos", en: "Frameworks & data" }, items: ["React", "Astro", "Node.js", "Express", "APIs REST", "MongoDB", "Oracle SQL"] },
-    { grupo: { es: "Calidad y CI/CD", en: "Quality & CI/CD" }, items: ["Vitest", "Testing Library", "ESLint", "SonarCloud", "Git", "GitHub Actions"] },
-    { grupo: { es: "Sistemas y entornos", en: "Systems & tools" }, items: ["Linux", "Windows + WSL2", "UEFI / firmware", "Unreal Engine 5.5", "Power BI"] },
-    { grupo: { es: "Metodologías", en: "Methodologies" }, items: ["Scrum", "Spec-Driven Development", "POO", "ADR"] }
+    {
+      nivel: "practica",
+      titulo: { es: "Uso en mis proyectos", en: "Used in my projects" },
+      nota: { es: "TFG, prácticas y proyectos personales", en: "Thesis, internship and personal projects" },
+      items: ["TypeScript", "JavaScript", "React", "Astro", "HTML", "CSS", "Node.js", "Express", "APIs REST", "MongoDB",
+              "C++", "Unreal Engine 5.5", "Vitest", "Testing Library", "ESLint", "SonarCloud", "Git", "GitHub Actions",
+              "Linux", "Spec-Driven Development", "POO"]
+    },
+    {
+      nivel: "base",
+      titulo: { es: "Base de la carrera y formación", en: "Foundations from my degree and courses" },
+      nota: { es: "Conocimientos que he trabajado y quiero seguir ampliando", en: "Topics I've studied and want to keep growing" },
+      items: ["SQL (Oracle)", "Python", "Power BI", "AWS", "Windows + WSL2", "UEFI / firmware", "Scrum"]
+    }
   ],
 
   // Apartado "Para empresas": ventajas de contratación

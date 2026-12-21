@@ -62,8 +62,11 @@
     $("#lista-idiomas").innerHTML = P.idiomas
       .map((i) => `<li><strong>${esc(tr(i.nombre))}</strong><span>${esc(tr(i.nivel))}</span></li>`).join("");
     $("#lista-habilidades").innerHTML = P.habilidades.map((g) => `
-      <div class="habilidades__grupo">
-        <h4>${esc(tr(g.grupo))}</h4>
+      <div class="habilidades__nivel habilidades__nivel--${esc(g.nivel)}">
+        <div class="habilidades__cabecera">
+          <h4>${esc(tr(g.titulo))}</h4>
+          ${g.nota ? `<p>${esc(tr(g.nota))}</p>` : ""}
+        </div>
         <ul class="etiquetas">${g.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>
       </div>`).join("");
   }
