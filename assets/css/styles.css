@@ -86,23 +86,19 @@ h1, h2, h3, h4 { line-height: 1.2; margin: 0; }
 .nav__idioma { border: 1px solid var(--borde); background: var(--superficie); color: var(--principal); font-weight: 600; border-radius: 999px; padding: .35rem .8rem; cursor: pointer; font: inherit; font-size: .85rem; }
 .nav__idioma:hover { border-color: var(--principal); }
 
-/* interruptor modo claro / oscuro */
-.interruptor { position: relative; width: 64px; height: 32px; padding: 0; border: 0; border-radius: 999px; cursor: pointer; flex: none;
-  background: #e7e3dc; box-shadow: inset 0 2px 4px rgba(20, 30, 50, .15), inset 0 -1px 0 rgba(255, 255, 255, .7); transition: background .3s; }
-.interruptor__icono { position: absolute; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: #a9a397; display: grid; }
+/* interruptor modo claro / oscuro (mismo estilo que el botón EN) */
+.interruptor { position: relative; width: 62px; height: 34px; padding: 0; border: 1px solid var(--borde); border-radius: 999px; cursor: pointer; flex: none; background: var(--superficie); transition: border-color .2s, background .25s; }
+.interruptor:hover { border-color: var(--principal); }
+.interruptor__icono { position: absolute; top: 50%; width: 14px; height: 14px; transform: translateY(-50%); color: var(--texto-suave); opacity: .45; display: grid; }
 .interruptor__icono svg, .interruptor__bola svg { width: 100%; height: 100%; }
 .interruptor__icono--sol { left: 9px; }
 .interruptor__icono--luna { right: 9px; }
-.interruptor__bola { position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; color: #fff;
-  background: radial-gradient(circle at 35% 30%, #f3b45f, #c77a2c 70%); box-shadow: 0 2px 5px rgba(150, 80, 20, .45), inset 0 1px 1px rgba(255, 255, 255, .45);
-  transition: transform .35s cubic-bezier(.4, 1.4, .5, 1), background .3s, box-shadow .3s; }
-.interruptor__bola > span { position: absolute; width: 16px; height: 16px; display: grid; transition: opacity .25s, transform .35s; }
-.interruptor__bola-luna { opacity: 0; transform: rotate(-60deg) scale(.6); }
-:root[data-tema="oscuro"] .interruptor { background: #232b40; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .55), inset 0 -1px 0 rgba(255, 255, 255, .06); }
-:root[data-tema="oscuro"] .interruptor__icono { color: #4c5878; }
-:root[data-tema="oscuro"] .interruptor__bola { transform: translateX(32px); background: radial-gradient(circle at 35% 30%, #7d9bf0, #3f5fc8 70%); box-shadow: 0 2px 6px rgba(30, 50, 140, .6), inset 0 1px 1px rgba(255, 255, 255, .35); }
-:root[data-tema="oscuro"] .interruptor__bola-sol { opacity: 0; transform: rotate(60deg) scale(.6); }
-:root[data-tema="oscuro"] .interruptor__bola-luna { opacity: 1; transform: none; }
+.interruptor__bola { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--acento-suave); color: var(--acento-texto); transition: transform .3s ease, background .25s, color .25s; }
+.interruptor__bola > span { position: absolute; width: 15px; height: 15px; display: grid; transition: opacity .2s; }
+.interruptor__bola-luna { opacity: 0; }
+:root[data-tema="oscuro"] .interruptor__bola { transform: translateX(28px); background: #2a3556; color: var(--principal); }
+:root[data-tema="oscuro"] .interruptor__bola-sol { opacity: 0; }
+:root[data-tema="oscuro"] .interruptor__bola-luna { opacity: 1; }
 .interruptor:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: background-color .25s, color .25s, border-color .25s; }
 
