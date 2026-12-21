@@ -75,8 +75,14 @@
     <!-- ========== MÓDULO: MÁS ALLÁ DEL CÓDIGO ========== -->
     <section id="mas-alla" class="seccion contenedor">
       <h2 class="seccion__titulo" data-t="tituloPersonal"></h2>
-      <p class="personal__intro" id="personal-intro"></p>
-      <div class="personal" id="lista-personal"></div>
+      <div class="personal__cabecera">
+        <p class="personal__intro" id="personal-intro"></p>
+        <div class="carrusel__flechas">
+          <button type="button" class="carrusel__flecha" id="personal-ant" aria-label="Anterior">‹</button>
+          <button type="button" class="carrusel__flecha" id="personal-sig" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+      <div class="personal" id="lista-personal" tabindex="0" aria-roledescription="carrusel"></div>
     </section>
 
     <!-- ========== MÓDULO: EXPERIENCIA Y FORMACIÓN ========== -->

@@ -131,8 +131,15 @@ body, .nav, .proyecto, .hito, .cert, .habilidades__grupo { transition: backgroun
 .etiquetas--pequenas li { font-size: .78rem; background: var(--etiqueta2-fondo); color: var(--etiqueta2-texto); }
 
 /* más allá del código */
-.personal__intro { color: var(--texto-suave); font-size: 1.1rem; margin: -1rem 0 1.75rem; }
-.personal { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; }
+.personal__cabecera { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin: -1rem 0 1.25rem; }
+.personal__intro { color: var(--texto-suave); font-size: 1.1rem; margin: 0; max-width: 640px; }
+.carrusel__flechas { display: flex; gap: .5rem; flex: none; }
+.carrusel__flecha { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--borde); background: var(--superficie); color: var(--titulos); font-size: 1.6rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding-bottom: 3px; transition: .2s; }
+.carrusel__flecha:hover:not(:disabled) { border-color: var(--acento); color: var(--acento); }
+.carrusel__flecha:disabled { opacity: .35; cursor: default; }
+.personal { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding: .25rem .25rem 1rem; margin: 0 -.25rem; scrollbar-width: thin; scrollbar-color: var(--borde) transparent; }
+.personal:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: var(--radio); }
+.personal > .aficion { flex: 0 0 min(280px, 80%); scroll-snap-align: start; min-width: 0; }
 .aficion { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; transition: transform .2s, border-color .2s; }
 .aficion:hover { transform: translateY(-3px); border-color: var(--acento); }
 .aficion__imagen { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }

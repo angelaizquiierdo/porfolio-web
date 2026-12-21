@@ -171,6 +171,27 @@
       </article>`).join("");
   }
 
+  // Carrusel: flechas y teclado
+  function moverCarrusel(dir) {
+    const c = $("#lista-personal");
+    const tarjeta = c.querySelector(".aficion");
+    const paso = tarjeta ? tarjeta.getBoundingClientRect().width + 16 : 300;
+    c.scrollBy({ left: dir * paso, behavior: "smooth" });
+  }
+  function estadoFlechas() {
+    const c = $("#lista-personal");
+    $("#personal-ant").disabled = c.scrollLeft <= 2;
+    $("#personal-sig").disabled = c.scrollLeft + c.clientWidth >= c.scrollWidth - 2;
+  }
+  $("#personal-ant").addEventListener("click", () => moverCarrusel(-1));
+  $("#personal-sig").addEventListener("click", () => moverCarrusel(1));
+  $("#lista-personal").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); moverCarrusel(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); moverCarrusel(1); }
+  });
+  $("#lista-personal").addEventListener("scroll", estadoFlechas, { passive: true });
+  window.addEventListener("resize", estadoFlechas);
+
   function pintarEmpresas() {
     const items = P.paraEmpresas || [];
     $("#para-empresas").hidden = !items.length;
@@ -182,6 +203,7 @@
     pintarInicio();
     pintarSobreMi();
     pintarPersonal();
+    requestAnimationFrame(estadoFlechas);
     pintarExperiencia();
     pintarFiltros();
     pintarProyectos();
