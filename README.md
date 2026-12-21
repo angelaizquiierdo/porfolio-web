@@ -69,3 +69,10 @@ Abre `index.html` con doble clic en el navegador. No hace falta instalar nada.
 
 Sube los cambios al repositorio `angelaizquiierdo.github.io` (rama `main`) y en uno o dos minutos
 se actualiza la web.
+
+## Si después de un cambio la web se ve rara
+
+El navegador guarda en caché los archivos CSS y JS. Cada vez que cambies algo en `data/` o en
+`assets/`, sube el número de versión `?v=...` que aparece en `index.html` (por ejemplo
+`?v=20261221-1` → `?v=20261221-2`). Así los visitantes descargan siempre la versión nueva.
+Para verlo tú al momento, recarga con **Ctrl + F5** (o **Cmd + Shift + R** en Mac).
