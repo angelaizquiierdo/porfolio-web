@@ -158,7 +158,26 @@
     pintarProyectos();
     pintarCertificaciones();
     pintarEmpresas();
+    pintarBotonTema();
   }
+
+  // ---------- modo claro / oscuro ----------
+  const SOL = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const LUNA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>';
+  function pintarBotonTema() {
+    const oscuro = document.documentElement.dataset.tema === "oscuro";
+    const b = $("#btn-tema");
+    b.innerHTML = oscuro ? SOL : LUNA;
+    b.setAttribute("aria-label", idioma === "es"
+      ? (oscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro")
+      : (oscuro ? "Switch to light mode" : "Switch to dark mode"));
+  }
+  $("#btn-tema").addEventListener("click", () => {
+    const nuevo = document.documentElement.dataset.tema === "oscuro" ? "claro" : "oscuro";
+    document.documentElement.dataset.tema = nuevo;
+    guardar.set("tema", nuevo);
+    pintarBotonTema();
+  });
 
   $("#btn-idioma").addEventListener("click", () => {
     idioma = idioma === "es" ? "en" : "es";

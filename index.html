@@ -11,6 +11,19 @@
   <meta property="og:image" content="assets/img/perfil/foto-perfil.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231d2b4a'/><text x='50' y='66' font-size='46' text-anchor='middle' fill='%23f3d9b1' font-family='Georgia,serif'>AI</text></svg>">
   <link rel="stylesheet" href="assets/css/styles.css">
+  <script>
+    /* Modo claro/oscuro: lo elegido por la persona, o si no, el del dispositivo */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("tema"); } catch (e) {}
+      if (t !== "claro" && t !== "oscuro") {
+        var v = document.documentElement.getAttribute("data-theme");
+        t = v === "dark" ? "oscuro" : v === "light" ? "claro"
+          : (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro");
+      }
+      document.documentElement.setAttribute("data-tema", t);
+    })();
+  </script>
 </head>
 <body>
   <!-- ========== CABECERA / MENÚ ========== -->
@@ -24,6 +37,7 @@
         <a href="#certificaciones" data-t="navCertificaciones"></a>
         <a href="#contacto" data-t="navContacto"></a>
       </nav>
+      <button class="nav__tema" id="btn-tema" type="button" aria-label="Cambiar modo claro/oscuro"></button>
       <button class="nav__idioma" id="btn-idioma" type="button" aria-label="Cambiar idioma / Change language">EN</button>
     </div>
   </header>
